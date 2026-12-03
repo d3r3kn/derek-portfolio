@@ -286,33 +286,43 @@ def anatomy_channel_card():
     save(img, "share-anatomy-channel.png")
 
 
-def _learn_layout(kicker, lines, italic, subs, foot, name):
-    """Learn AI cards: same layout as the Get help card (headline left, round photo right)."""
+def _learn_layout(kicker, lines, subs, foot, name):
+    """Learn AI cards: Get help card layout (headline left, round photo right).
+
+    `lines` is a list of (text, accent). Each line is a whole phrase, never a
+    sentence split mid-thought. Accent (green italic) goes on the one phrase that
+    carries the promise to the reader, like "intimidating" on the Get help card,
+    never on filler words."""
     img, d = canvas()
     d.text((p(M), p(44)), kicker, font=font("sans", KICKER, 700), fill=ACCENT)
-    head = font("serif", 72, 650)
-    y = 84
-    for line in lines:
-        d.text((p(M), p(y)), line, font=head, fill=INK)
-        y += 80
-    d.text((p(M), p(y)), italic, font=font("serif-italic", 72, 650), fill=ACCENT)
+    maxw = 814 - 40 - M
+    texts = [t for t, _ in lines]
+    _, size = fit(d, "serif", 84, 650, texts, maxw)
+    y = 112
+    for text, accent in lines:
+        f = font("serif-italic" if accent else "serif", size, 650)
+        d.text((p(M), p(y)), text, font=f, fill=ACCENT if accent else INK)
+        y += round(size * 1.12)
     sub = font("sans", SUB)
+    y += 34
     for i, line in enumerate(subs):
-        d.text((p(M), p(366 + i * 40)), line, font=sub, fill=DIM)
+        d.text((p(M), p(y + i * 40)), line, font=sub, fill=DIM)
     photo(img, d, 814, 96, 330, round_=True)
     footer(d, foot, check=True)
     save(img, name)
 
 
 def learn_card():
-    _learn_layout("FREE LESSONS  ·  DEREK NYE", ["Learn AI,", "one plain step"], "at a time.",
-                  ["Short lessons for everyday people.", "Works with ChatGPT, Claude or Grok."],
+    # Promise to a nervous beginner: plain English, not jargon
+    _learn_layout("LEARN AI  ·  DEREK NYE", [("AI lessons", False), ("in plain English.", True)],
+                  ["Short and free, for everyday people.", "Works with ChatGPT, Claude or Grok."],
                   "No tech background needed", "share-learn.png")
 
 
 def get_started_ai_card():
-    _learn_layout("LEARN AI  ·  AI BASICS", ["Get started", "with AI,"], "step by step.",
-                  ["Open your first AI chat in 7 steps.", "ChatGPT, Claude or Grok all work."],
+    # The outcome the reader gets: their first AI chat
+    _learn_layout("LEARN AI  ·  GET STARTED", [("Open your", False), ("first AI chat.", True)],
+                  ["7 simple steps, about 10 minutes.", "Works with ChatGPT, Claude or Grok."],
                   "Free first-week checklist", "share-get-started-ai.png")
 
 
