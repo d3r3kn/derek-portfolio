@@ -54,6 +54,16 @@ body.theme-notebook{
 .steps-list li b{color:var(--ink)}
 .example{display:block;margin-top:6px;padding:10px 14px;background:var(--panel);border-left:3px solid var(--accent);border-radius:2px;color:var(--ink);font-style:italic}
 
+.lede-note{font-size:17px;color:var(--dim);margin:14px 0 0}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 16px}
+@media (max-width:640px){.picks{grid-template-columns:1fr}}
+.pick{display:block;text-align:center;text-decoration:none!important;background:var(--accent);color:var(--on-accent)!important;border-radius:6px;padding:16px 12px}
+.pick:hover{background:var(--accent-hover)}
+.pick b{display:block;font:600 19px/1.2 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.pick small{display:block;margin-top:4px;font-size:15px;opacity:.9}
+.share-list{margin:0 0 16px;padding-left:22px;color:var(--dim)}
+.share-list li{margin:2px 0}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 22px;margin:8px 0 0;color:var(--dim)}
 .note b{color:var(--ink)}
 
@@ -94,16 +104,27 @@ body.theme-notebook{
     <p class="kicker"><span class="nw">Learn AI</span> · <span class="nw">No tech background needed</span></p>
     <h1>Get started with AI</h1>
     <p class="lede">ChatGPT, Claude and Grok all work the same basic way. Pick any one. If you can use one, you can use them all.</p>
+    <p class="lede-note">Use the links on this page. Skip search ads and lookalike apps.</p>
   </section>
 
   <!-- VIDEO: add the YouTube embed here when the video is ready (data-videos/_tools/add_site_embed.py shows the pattern). -->
+
+  <section class="gh-sec" aria-labelledby="pick-h">
+    <h2 id="pick-h">Pick one to open</h2>
+    <div class="picks">
+      <a class="pick" href="https://chatgpt.com" target="_blank" rel="noopener"><b>Open ChatGPT</b><small>chatgpt.com</small><span class="sr"> (opens in a new tab)</span></a>
+      <a class="pick" href="https://claude.ai" target="_blank" rel="noopener"><b>Open Claude</b><small>claude.ai</small><span class="sr"> (opens in a new tab)</span></a>
+      <a class="pick" href="https://grok.com" target="_blank" rel="noopener"><b>Open Grok</b><small>grok.com</small><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+    <p>Pick any one. You don't need all three. You can usually sign up with an email, or with Google or Apple.</p>
+  </section>
 
   <section class="gh-sec" aria-labelledby="first-h">
     <h2 id="first-h">Open your first AI chat</h2>
     <p>Seven steps, about ten minutes.</p>
     <ol class="steps-list">
-      <li><b>Pick a tool.</b> ChatGPT, Claude or Grok are all fine. Go to the website or download the app.</li>
-      <li><b>Make a free account.</b> Most ask for an email. That's normal.</li>
+      <li><b>Pick a tool.</b> Click one of the links above. Or type the address into your browser yourself.</li>
+      <li><b>Make a free account.</b> You can use an email, or Google or Apple if you already have one. You don't need a card. If it offers a paid plan, you can skip that.</li>
       <li><b>Find the text box.</b> It's usually at the bottom of the screen. That's where you type.</li>
       <li><b>Ask a real question.</b> Write it like you'd text a friend.
         <span class="example">"Can you plan a week of easy dinners for two people? We don't eat much red meat."</span></li>
@@ -114,9 +135,15 @@ body.theme-notebook{
     </ol>
 
     <h3>What they all share</h3>
-    <p>A text box, a send button, a reply, follow-ups that remember the conversation, and a new chat button.</p>
+    <ul class="share-list">
+      <li>A text box</li>
+      <li>A send button</li>
+      <li>A reply</li>
+      <li>Follow-ups that remember the conversation</li>
+      <li>A new chat button</li>
+    </ul>
 
-    <div class="note"><b>One caution:</b> AI can sound sure and still be wrong. For health, money, legal questions, or facts you'll share, double-check with a trusted source or a real person.</div>
+    <div class="note"><b>One caution:</b> AI can sound sure and still be wrong. For health, money, legal questions, or facts you'll share, double-check with a trusted source or a real person. And don't type in passwords, login codes, or account numbers.</div>
   </section>
 
   <section class="gh-sec" aria-labelledby="faq-h">
@@ -125,7 +152,7 @@ body.theme-notebook{
       <dt>Which one should I use?</dt>
       <dd>Any of them. For everyday questions, they work about the same. Pick one and get comfortable.</dd>
       <dt>Do I have to pay?</dt>
-      <dd>These tools have free versions you can start with. Paid plans add extras, but you don't need one to learn the basics.</dd>
+      <dd>These tools have free versions you can start with. Paid plans add extras, but you don't need one to learn the basics. If a window asks you to upgrade, you can close it and keep using the free version.</dd>
       <dt>Can I break something?</dt>
       <dd>No. The worst that happens is you get an answer you don't like. Just ask again or start a new chat.</dd>
       <dt>What shouldn't I type in?</dt>
@@ -137,7 +164,7 @@ body.theme-notebook{
     <h2 id="week-h">Your first week with AI</h2>
     <p>A free checklist: seven short daily steps to get comfortable with any AI chat.</p>
     <ul class="checklist">
-      <li><label><input type="checkbox"><span><b>Day 1: Open a chat.</b> Pick any one AI chat tool. Make a free account. Find the text box.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Day 1: Open a chat.</b> Open one of these: chatgpt.com, claude.ai, or grok.com. Make a free account. Find the text box.</span></label></li>
       <li><label><input type="checkbox"><span><b>Day 2: Ask one real question.</b> Something from your actual life, like "Plan a week of easy dinners for two." Then ask one follow-up to change something.</span></label></li>
       <li><label><input type="checkbox"><span><b>Day 3: Add context.</b> Ask a question twice: once short, once with details (who it's for, what you want, what matters, what the answer should look like). Compare.</span></label></li>
       <li><label><input type="checkbox"><span><b>Day 4: Get help with an email.</b> Paste an email (private details removed) and ask, "What is this person asking me to do?" Then ask for a short, friendly reply.</span></label></li>
