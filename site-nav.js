@@ -75,6 +75,7 @@
   var dd = el('div', { 'class': 'sn-dd' }, [workBtn, panel]);
   var links = el('nav', { 'class': 'sn-links', 'aria-label': 'Main' }, [
     dd,
+    current(el('a', { href: base + 'learn.html', 'class': 'sn-link', text: 'Learn' }), 'learn'),
     current(el('a', { href: base + 'resume.html', 'class': 'sn-link', text: 'Resume' }), 'resume'),
     themeBtn(),
     current(el('a', { href: base + 'get-help.html', 'class': 'sn-contact', text: 'Get help' }), 'get-help')
@@ -94,6 +95,7 @@
       .concat(WORK.map(function (w) { return current(el('a', { href: base + w[1], 'class': 'sn-ov-item' }, [document.createTextNode(w[2]), el('small', { text: w[3] })]), w[0]); }))
       .concat([el('p', { 'class': 'sn-grp', text: 'Help' }),
         current(el('a', { href: base + 'get-help.html', 'class': 'sn-ov-item' }, [document.createTextNode('Get help'), el('small', { text: 'Computer and AI help for people and small businesses' })]), 'get-help'),
+        current(el('a', { href: base + 'learn.html', 'class': 'sn-ov-item' }, [document.createTextNode('Learn'), el('small', { text: 'Get started with AI, step by step' })]), 'learn'),
         el('p', { 'class': 'sn-grp', text: 'About' }),
         current(el('a', { href: base + 'resume.html', 'class': 'sn-ov-item', text: 'Resume' }), 'resume'),
         el('a', { href: 'mailto:' + EMAIL, 'class': 'sn-ov-item' }, [document.createTextNode('Contact'), el('small', { text: EMAIL })])]))
