@@ -7,6 +7,8 @@ Writes, with no embedded metadata:
   shots/share-ai-adoption.png AI Adoption page; figures come from data/ai-adoption/summary.json
   shots/share-satellites.png Satellite Physics page; figures come from data/satellites/summary.json
   shots/share-anatomy-channel.png Anatomy and Physiology Educational Channel page; figures as written on the page
+  shots/share-learn.png      Learn AI hub (/learn)
+  shots/share-get-started-ai.png Get started with AI lesson
 
 Uses the site's own self-hosted fonts (Fraunces, Source Sans 3) and dark-theme colors.
 The Medicaid card is drawn separately by data/medicaid/make_share_card.py.
@@ -284,6 +286,36 @@ def anatomy_channel_card():
     save(img, "share-anatomy-channel.png")
 
 
+def _learn_layout(kicker, lines, italic, subs, foot, name):
+    """Learn AI cards: same layout as the Get help card (headline left, round photo right)."""
+    img, d = canvas()
+    d.text((p(M), p(44)), kicker, font=font("sans", KICKER, 700), fill=ACCENT)
+    head = font("serif", 72, 650)
+    y = 84
+    for line in lines:
+        d.text((p(M), p(y)), line, font=head, fill=INK)
+        y += 80
+    d.text((p(M), p(y)), italic, font=font("serif-italic", 72, 650), fill=ACCENT)
+    sub = font("sans", SUB)
+    for i, line in enumerate(subs):
+        d.text((p(M), p(366 + i * 40)), line, font=sub, fill=DIM)
+    photo(img, d, 814, 96, 330, round_=True)
+    footer(d, foot, check=True)
+    save(img, name)
+
+
+def learn_card():
+    _learn_layout("FREE LESSONS  ·  DEREK NYE", ["Learn AI,", "one plain step"], "at a time.",
+                  ["Short lessons for everyday people.", "Works with ChatGPT, Claude or Grok."],
+                  "No tech background needed", "share-learn.png")
+
+
+def get_started_ai_card():
+    _learn_layout("LEARN AI  ·  AI BASICS", ["Get started", "with AI,"], "step by step.",
+                  ["Open your first AI chat in 7 steps.", "ChatGPT, Claude or Grok all work."],
+                  "Free first-week checklist", "share-get-started-ai.png")
+
+
 if __name__ == "__main__":
     site_card()
     get_help_card()
@@ -291,3 +323,5 @@ if __name__ == "__main__":
     ai_adoption_card()
     satellites_card()
     anatomy_channel_card()
+    learn_card()
+    get_started_ai_card()
