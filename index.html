@@ -105,6 +105,11 @@
 .more a:hover{border-color:var(--accent)}
 .more b{display:block;font:650 18px var(--serif)}
 .more span{display:block;font-size:15px;color:var(--dim);margin-top:2px}
+.wip .feats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.wip .feats{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wip .feats{grid-template-columns:1fr}}
+.wip div.feat:hover{border-color:var(--line);box-shadow:none}
+.wip .viz img.fit{object-fit:contain;background:#1b1a18}
 </style>
 </head>
 <body data-page="home" class="home">
@@ -168,6 +173,46 @@
           <span class="go">See the studio work</span>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section class="home-sec wip" id="in-progress">
+    <h2>In progress</h2>
+    <p class="sub">Things I'm building and making right now.</p>
+    <div class="feats">
+      <a class="feat" href="learn.html">
+        <div class="viz"><img class="fit" src="img/wip/learn.png" width="1200" height="627" alt="Learn AI: AI lessons in plain English" loading="lazy"></div>
+        <div class="body">
+          <p class="k">Video series</p>
+          <p class="t">Learn AI</p>
+          <p class="d">Short, plain-language lessons for people new to AI. Episode 1, getting started, is coming soon.</p>
+          <span class="go">See the lessons</span>
+        </div>
+      </a>
+      <div class="feat">
+        <div class="viz"><img src="img/wip/desert-town.jpg" width="720" height="358" alt="A glowing highway leading to a city at night in a desert game world" loading="lazy"></div>
+        <div class="body">
+          <p class="k">Game &middot; Unreal Engine 5</p>
+          <p class="t">Desert town game</p>
+          <p class="d">An open desert town I'm building in Unreal Engine 5.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="viz"><img src="img/wip/red-stone.jpg" width="720" height="405" alt="Still from The Red Stone Society: a man waits in a quiet room" loading="lazy"></div>
+        <div class="body">
+          <p class="k">Short film &middot; In progress</p>
+          <p class="t">The Red Stone Society</p>
+          <p class="d">A noir short film I'm making with AI tools.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="viz"><img src="img/wip/drekcircuit.jpg" width="720" height="259" alt="DrekCircuit showing a simple blinking-light circuit on a breadboard" loading="lazy" style="object-position:center"></div>
+        <div class="body">
+          <p class="k">Tool &middot; Circuit simulator</p>
+          <p class="t">DrekCircuit</p>
+          <p class="d">A breadboard circuit simulator I built to plan and test electronics before wiring them.</p>
+        </div>
+      </div>
     </div>
   </section>
 
