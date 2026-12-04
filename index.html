@@ -69,13 +69,13 @@
 
 .tools-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
 @media (max-width:860px){.tools-h{text-align:center}}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts div{padding:4px 20px;border-left:1px solid var(--line)}
 .facts div:first-child{padding-left:0;border-left:0}
 .facts dt{font-weight:600;color:var(--ink);font-size:16px}
 .facts dd{margin:2px 0 0;color:var(--dim);font-size:16px}
 .facts a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
-@media (max-width:860px){.facts{grid-template-columns:1fr 1fr;gap:14px 0}.facts div{padding:4px 12px;text-align:center}.facts div:nth-child(3){border-left:0}.facts div:first-child{padding-left:12px}}
+@media (max-width:860px){.facts{grid-template-columns:1fr 1fr;gap:14px 0}.facts div{padding:4px 12px;text-align:center}.facts div:nth-child(3),.facts div:nth-child(5){border-left:0}.facts div:nth-child(5){grid-column:1/-1}.facts div:first-child{padding-left:12px}}
 
 .home-sec{padding:56px 0 0}
 .home-sec>h2{font:650 clamp(26px,3vw,34px)/1.2 var(--serif);text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px}
@@ -130,9 +130,10 @@
   <h2 id="tools-h" class="tools-h">Current favorite AI tools</h2>
   <dl class="facts">
     <div><dt>Frontier models</dt><dd>Claude, Grok, Gemini</dd></div>
-    <div><dt>Image and video models</dt><dd>Grok Imagine, ComfyUI and Comfy Cloud, Higgsfield</dd></div>
-    <div><dt>3D mesh models</dt><dd>Meshy, Tripo</dd></div>
-    <div><dt>Local models</dt><dd>Qwen</dd></div>
+    <div><dt>Image and video models</dt><dd>Grok Imagine, ComfyUI, Qwen Image Edit, Wan 2.2, MiniMax H3</dd></div>
+    <div><dt>3D mesh models</dt><dd>Meshy</dd></div>
+    <div><dt>Local models</dt><dd>Qwen (through Ollama)</dd></div>
+    <div><dt>Voice models</dt><dd>Whisper, Kokoro, Chatterbox</dd></div>
   </dl>
   </section>
 
